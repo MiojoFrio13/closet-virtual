@@ -4,122 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu closet</title>
-<meta name="theme-color" content="#d3dfdb">
+<meta name="theme-color" content="#1f1d3b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
 <style>
-@font-face { font-family: Familjen; src: url(letra.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Outfit; src: url(letra.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+/* Registrada para a luz dos nichos mudar de cor aos poucos. */
+@property --luz { syntax: '<color>'; inherits: true; initial-value: #dcd9f2; }
 :root {
-  color-scheme: light;
-  --forro: #d3dfdb; --porta: #f5f8f7; --tinta: #17302c; --apagada: #48605b;
-  --vara: #94742c; --vara-luz: #d9bf7c; --ameixa: #7b2a48; --linha: #a9bcb6;
-  --cel-l: 128px; --cel-a: 196px;
+  color-scheme: dark;
+  --movel: #1f1d3b; --painel: #2a2850; --borda: #45427a; --claro: #f4f2ff; --apagada: #b5b1da;
+  --lilas: #b3adff; --sombra: #15132e; --tinta: #1f1d3b;
+  --cel-l: 132px; --cel-a: 222px; --peca-a: 148px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--forro); color: var(--tinta); font: 16px/1.45 Familjen, 'Segoe UI', sans-serif; padding-bottom: env(safe-area-inset-bottom); }
-button, input, textarea { font: inherit; color: inherit; }
+html { background: var(--movel); }
+body { margin: 0; min-height: 100dvh; background: var(--movel); color: var(--claro); font: 16px/1.45 Outfit, 'Segoe UI', sans-serif; padding-bottom: env(safe-area-inset-bottom); --luz: #dcd9f2; transition: --luz .5s; }
+button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--ameixa); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--lilas); outline-offset: 3px; }
 
-.botao { min-height: 44px; padding: 0 18px; border: 1px solid var(--tinta); border-radius: 6px; background: transparent; font-weight: 600; }
-.cheio { background: var(--ameixa); border-color: var(--ameixa); color: #fff; }
-.texto { min-height: 44px; border: 0; background: none; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
+.botao { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid var(--borda); border-radius: 23px; background: transparent; font-weight: 500; }
+.botao svg { width: 18px; height: 18px; }
+.cheio { background: var(--lilas); border-color: var(--lilas); color: var(--tinta); }
+.cheio:hover { background: #cbc7ff; }
+.texto { min-height: 44px; border: 0; background: none; padding: 0 8px; text-decoration: underline; text-decoration-color: var(--borda); text-underline-offset: 4px; }
 
-header { position: sticky; top: 0; z-index: 2; background: var(--porta); border-bottom: 1px solid var(--linha); }
-.topo { max-width: 1240px; margin: auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
-h1 { font-size: 26px; line-height: 1; margin: 0; letter-spacing: -.02em; }
-#busca { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; }
-.cores { display: flex; flex-wrap: wrap; gap: 6px; }
-#filtro { max-width: 1240px; margin: auto; padding: 0 20px 12px; }
-.cor { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px 0 8px; border: 1px solid var(--linha); border-radius: 18px; background: #fff; font-size: 14px; }
-.cor i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #0004; }
-.cor[aria-pressed=true], .tipo[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+header { position: sticky; top: 0; z-index: 2; background: var(--movel); box-shadow: 0 10px 20px -8px var(--sombra); view-transition-name: topo; }
+.topo, #filtro, main, footer { max-width: 1320px; margin-inline: auto; padding-inline: 24px; }
+.topo { padding-block: 16px 14px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+h1 { font-size: 32px; font-weight: 600; line-height: 1; margin: 0; letter-spacing: -.035em; }
+h1 span { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--apagada); margin-left: 8px; }
+#busca { flex: 1 1 220px; min-width: 0; min-height: 46px; padding: 0 20px; border: 1px solid var(--borda); border-radius: 23px; background: var(--painel); }
+#busca::placeholder { color: var(--apagada); opacity: 1; }
 
-main { max-width: 1240px; margin: auto; padding: 20px 20px 60px; }
-h2 { font-size: 19px; margin: 0 0 6px; }
-h2 span { font-weight: 400; color: var(--apagada); }
-section { margin-bottom: 30px; }
+/* As cores do closet em proporção: quanto mais peças, mais larga a faixa. */
+#filtro { padding-bottom: 14px; }
+.faixa { display: flex; gap: 3px; border-radius: 12px; overflow-x: auto; scrollbar-width: none; }
+.faixa button { flex: var(--n) 0 auto; min-height: 44px; padding: 0 14px; border: 0; font-size: 15px; font-weight: 500; text-align: left; white-space: nowrap; box-shadow: inset 0 0 0 1px #ffffff2e; transition: opacity .3s; }
+.faixa button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.faixa.escolhida button:not([aria-pressed=true]) { opacity: .28; }
 
-#fila { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--porta); border-left: 5px solid var(--ameixa); }
+main { padding-block: 22px 40px; }
+
+/* ---------- O móvel ---------- */
+#araras, .mostruario { display: flex; flex-wrap: wrap; gap: 26px 14px; }
+section.modulo { display: flex; flex-direction: column; flex: var(--n) 1 min(100%, max(172px, calc(var(--n) * var(--cel-l) + 28px))); min-width: 0; }
+.modulo h2 { font-size: 19px; font-weight: 500; line-height: 1.2; margin: 0 4px 10px; letter-spacing: -.01em; }
+.modulo h2 span { color: var(--apagada); font-weight: 400; }
+.nicho { position: relative; flex: 1; display: flex; flex-direction: column; padding: 0 14px; border-radius: 10px; overflow: hidden;
+  background: linear-gradient(#fff9, #fff0 34%), linear-gradient(90deg, #1f1d3b4d, transparent 7% 93%, #1f1d3b4d), linear-gradient(var(--luz), color-mix(in oklab, var(--luz) 70%, #5a559a));
+  box-shadow: inset 0 0 0 1px #ffffff40, inset 0 -14px 18px -12px #1f1d3b80, 0 14px 26px -10px var(--sombra); }
+/* Fita de LED */
+.nicho::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: #fff; box-shadow: 0 0 18px 7px color-mix(in oklab, var(--luz) 25%, #fff); }
+.ligando .nicho { animation: ligar .55s calc(var(--i) * 90ms) backwards; }
+@keyframes ligar { 0% { filter: brightness(.3) saturate(.6); } 45% { filter: brightness(1.12); } 60% { filter: brightness(.75); } }
+
+/* A vara e a prateleira se repetem a cada fileira. */
+.vara, .prateleira { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--cel-l), 100%), 1fr)); grid-auto-rows: var(--cel-a); margin-inline: -14px; padding-inline: 14px; background-origin: border-box; background-size: 100% var(--cel-a); }
+.vara { background-image: linear-gradient(transparent 22px, #e9e8f5 22px 24px, #77749c 24px 27px, #34315c 27px 30px, #1f1d3b38 30px 34px, transparent 34px); }
+.prateleira { --cel-a: 178px; margin-top: auto; background-image: linear-gradient(transparent 130px, #fbfaff 130px 134px, #8f8bb8 134px 140px, #1f1d3b4d 140px, #1f1d3b00 156px); }
+.peca { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 16px 6px 0; border: 0; background: none; color: var(--tinta); text-align: center; transform-origin: 50% 24px; }
+.peca img, .peca .silhueta { display: block; margin: 0 auto; max-width: 100%; filter: drop-shadow(0 9px 7px #1f1d3b59); }
+.gancho { flex: none; margin: 0 auto -9px; width: 62px; height: 47px; }
+.vara img { height: var(--peca-a); object-fit: contain; object-position: top; }
+.vara .inteira { width: 100px; height: 132px; margin-top: 8px; object-fit: cover; border-radius: 5px; }
+.prateleira .peca { padding-top: 24px; }
+.prateleira img { height: 107px; max-width: min(100%, 118px); object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 3px #1f1d3b73); }
+.prateleira .inteira { width: 96px; object-fit: cover; border-radius: 5px 5px 0 0; }
+.peca small { position: absolute; left: 6px; right: 6px; bottom: 3px; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prateleira small { bottom: 14px; }
+.peca:focus-visible { outline-color: var(--tinta); outline-offset: -3px; border-radius: 8px; }
+@media (hover: hover) { .vara .peca:hover { animation: balanco 1.1s ease-out; } .prateleira .peca:hover img { transform: translateY(-5px); transition: transform .2s; } }
+@keyframes balanco { 20% { transform: rotate(4deg); } 45% { transform: rotate(-2.6deg); } 70% { transform: rotate(1.2deg); } }
+
+.silhueta { width: 112px; height: 128px; fill: #ffffff80; stroke: #77749c; stroke-width: .8; stroke-dasharray: 2 1.6; }
+.mostruario .prateleira .silhueta { height: 107px; }
+.convite { display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: end; margin: 14px 0 30px; }
+.convite h2 { font-size: clamp(34px, 5vw, 60px); font-weight: 600; line-height: 1; letter-spacing: -.045em; margin: 0 0 14px; max-width: 14ch; }
+.convite p { margin: 0; max-width: 62ch; color: var(--apagada); }
+
+#fila { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; margin-bottom: 24px; padding: 12px 12px 12px 22px; background: var(--painel); border-radius: 35px; }
 #fila p { margin: 0; }
+footer { padding-block: 10px 40px; color: var(--apagada); font-size: 15px; }
+footer p { margin: 0 0 4px; max-width: 75ch; }
+footer .texto { padding: 0; margin-right: 22px; color: var(--claro); }
 
-/* A vara (ou a prateleira) atravessa todas as linhas da grade: o desenho se repete a cada fileira. */
-.vara, .prateleira { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cel-l), 1fr)); grid-auto-rows: var(--cel-a); background-size: 100% var(--cel-a); }
-.vara { background-image: linear-gradient(transparent 8px, var(--vara-luz) 8px 10px, var(--vara) 10px 15px, #17302c33 15px 17px, transparent 17px); }
-.prateleira { --cel-a: 146px; background-image: linear-gradient(transparent 110px, #f5f8f7 110px 118px, #17302c40 118px 121px, transparent 121px); }
-.peca { position: relative; display: flex; flex-direction: column; align-items: center; border: 0; background: none; padding: 2px 6px 0; min-width: 0; text-align: center; }
-.peca img { display: block; margin: 0 auto; max-width: 100%; }
-.vara .gancho { display: block; flex: none; margin: 0 auto -9px; width: 62px; height: 47px; }
-.vara img { height: 124px; object-fit: contain; object-position: top; transform-origin: 50% -40px; transition: transform .25s; }
-.vara .inteira { width: 92px; height: 114px; object-fit: cover; margin-top: 6px; }
-.prateleira img { height: 108px; padding-top: 10px; object-fit: contain; object-position: bottom; }
-.prateleira .inteira { width: 92px; height: 98px; padding: 0; margin: 10px auto 0; object-fit: cover; }
-.peca small { position: absolute; left: 6px; right: 6px; bottom: 4px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (hover: hover) { .vara .peca:hover img { transform: rotate(2.5deg); } }
-@media (prefers-reduced-motion: reduce) { .vara img { transition: none; } }
+/* ---------- Ficha ---------- */
+dialog { border: 0; padding: 0; width: min(980px, 100vw); max-width: 100vw; max-height: 100dvh; background: var(--painel); color: var(--claro); border-radius: 18px; box-shadow: 0 30px 80px #0d0b20; }
+dialog::backdrop { background: #15132ed9; }
+.ficha { display: grid; grid-template-columns: 1fr 1fr; }
+.foto { --luz: #dcd9f2; transition: --luz .5s; border-radius: 0; padding: 36px 24px 14px; align-items: center; justify-content: center; min-width: 0; color: var(--tinta); }
+.foto img { max-width: 100%; height: 440px; max-height: 60dvh; object-fit: contain; filter: drop-shadow(0 18px 14px #1f1d3b66); }
+.foto label { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-top: 10px; font-weight: 500; }
+.foto input { width: 20px; height: 20px; accent-color: var(--movel); }
+.dados { padding: 26px; min-width: 0; }
+.dados h2 { font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; margin: 0 0 16px; }
+.dados h3 { font-size: 15px; font-weight: 500; margin: 20px 0 8px; }
+.tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tipo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 86px; padding: 8px 4px; border: 1px solid var(--borda); border-radius: 12px; background: none; font-size: 14px; line-height: 1.15; }
+.tipo svg { width: 34px; height: 34px; fill: none; stroke: var(--lilas); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tipo:hover { background: #ffffff12; }
+.tipo[aria-pressed=true] { background: var(--lilas); border-color: var(--lilas); color: var(--tinta); font-weight: 500; }
+.tipo[aria-pressed=true] svg { stroke: var(--tinta); }
+.bolas { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -4px; }
+.bola { width: 44px; height: 44px; padding: 6px; border: 2px solid transparent; border-radius: 50%; background: none; }
+.bola i { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff59; }
+.bola[aria-pressed=true] { border-color: var(--claro); }
+.campo { display: block; margin-top: 16px; font-size: 15px; font-weight: 500; }
+.campo input { display: block; width: 100%; min-height: 46px; margin-top: 6px; padding: 0 14px; border: 1px solid var(--borda); border-radius: 12px; background: var(--movel); font-size: 16px; font-weight: 400; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 24px; }
 
-#vazio { max-width: 560px; margin: 4vh auto; }
-#vazio .vara { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 74px; background-size: 100% 74px; margin-bottom: 18px; }
-#vazio h2 { font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
-#vazio p { max-width: 52ch; }
+#aviso { position: fixed; z-index: 5; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 22px; min-height: 48px; background: var(--claro); color: var(--tinta); border-radius: 24px; box-shadow: 0 10px 30px #0d0b2099; }
 
-footer { max-width: 1240px; margin: auto; padding: 16px 20px 40px; border-top: 1px solid var(--linha); color: var(--apagada); font-size: 15px; }
-footer p { margin: 0 0 6px; max-width: 70ch; }
-footer .texto { padding: 0; margin-right: 20px; color: var(--tinta); }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.3, .8, .3, 1); }
 
-dialog { border: 0; padding: 0; width: min(860px, 100vw); max-width: 100vw; max-height: 100dvh; background: var(--porta); color: inherit; border-radius: 6px; }
-dialog::backdrop { background: #17302cb3; }
-.ficha { display: grid; grid-template-columns: 5fr 6fr; }
-.foto { background: var(--forro); display: grid; align-content: center; justify-items: center; padding: 20px; min-width: 0; }
-.foto img { max-width: 100%; max-height: 56dvh; object-fit: contain; }
-.foto label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
-.foto input { width: 20px; height: 20px; accent-color: var(--ameixa); }
-.dados { padding: 20px; min-width: 0; }
-.dados h2 { margin-bottom: 12px; }
-.dados h3 { font-size: 15px; margin: 16px 0 6px; }
-.tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.tipo { min-height: 46px; padding: 4px 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; text-align: left; font-weight: 600; line-height: 1.15; }
-.campo { display: block; margin-top: 14px; font-size: 15px; font-weight: 600; }
-.campo input { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font-size: 16px; font-weight: 400; }
-.acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 20px; }
-
-#aviso { position: fixed; z-index: 5; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 18px; min-height: 48px; background: var(--tinta); color: #fff; border: 0; border-radius: 6px; margin: 0; }
-
-@media (max-width: 640px) {
-  :root { --cel-l: 100px; }
-  .topo { padding: 10px 14px; } main { padding: 16px 14px 40px; } footer { padding-inline: 14px; }
+@media (max-width: 700px) {
+  :root { --cel-l: 100px; --cel-a: 192px; --peca-a: 118px; }
+  .topo, #filtro, main, footer { padding-inline: 12px; }
+  .topo { padding-block: 12px 10px; }
+  h1 { font-size: 26px; } h1 span { display: block; font-size: 15px; margin: 4px 0 0; }
+  .topo .cheio { margin-left: auto; min-height: 44px; padding: 0 16px; }
   #busca { order: 3; flex-basis: 100%; }
-  .topo .cheio { margin-left: auto; }
-  #filtro { padding: 0 14px 10px; flex-wrap: nowrap; overflow-x: auto; }
-  #filtro .cor { flex: none; }
-  .peca { padding-inline: 4px; }
-  dialog { width: 100vw; height: 100dvh; border-radius: 0; margin: 0; }
+  .nicho { padding-inline: 8px; } .vara, .prateleira { margin-inline: -8px; padding-inline: 8px; }
+  .peca { padding-inline: 3px; }
+  .vara .inteira { width: 88px; height: 106px; }
+  .convite { grid-template-columns: 1fr; justify-items: start; }
+  dialog { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; }
   .ficha { grid-template-columns: 1fr; }
-  .foto { padding: 12px; } .foto img { height: 30dvh; }
-  .dados { padding: 14px; }
+  .foto { padding: 22px 12px 4px; } .foto img { height: 28dvh; } .foto label { margin-top: 2px; }
+  .dados { padding: 18px 14px; } .dados h2 { font-size: 22px; margin-bottom: 12px; }
+  .tipo { min-height: 74px; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <header>
   <div class="topo">
-    <h1>Meu closet</h1>
+    <h1>Meu closet<span id="total"></span></h1>
     <input id="busca" type="search" placeholder="Buscar: calça azul, casaco…" aria-label="Buscar peças">
-    <button class="botao cheio" id="adicionar">Adicionar fotos</button>
+    <button class="botao cheio" id="adicionar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg>Adicionar fotos</button>
     <input id="fotos" type="file" accept="image/*" multiple hidden>
   </div>
-  <div id="filtro" class="cores" role="group" aria-label="Filtrar por cor"></div>
+  <div id="filtro"><div class="faixa" role="group" aria-label="Filtrar por cor"></div></div>
 </header>
 
 <main>
   <section id="fila" hidden><p></p><button class="botao cheio">Guardar agora</button></section>
   <div id="vazio" hidden>
-    <div class="vara" aria-hidden="true"></div>
-    <h2>Seu closet ainda está vazio</h2>
-    <p>Estique cada peça sobre um fundo liso, como a cama com um lençol de uma cor só, e fotografe de cima. Pode tirar todas as fotos de uma vez: o app recorta o fundo e reconhece a cor, e você só diz o que é cada peça.</p>
-    <button class="botao cheio">Adicionar fotos</button>
+    <div class="convite">
+      <div>
+        <h2>Pendure a primeira roupa</h2>
+        <p>Estique cada peça sobre um fundo liso de outra cor, como a cama com um lençol, e fotografe de cima. Pode mandar todas as fotos de uma vez: o app recorta o fundo e reconhece a cor, e você só diz o que é cada peça.</p>
+      </div>
+      <button class="botao cheio"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg>Adicionar fotos</button>
+    </div>
+    <div class="mostruario" aria-hidden="true"></div>
   </div>
   <p id="nada" hidden>Nenhuma peça combina com essa busca. <button class="texto">Limpar busca</button></p>
   <div id="araras"></div>
@@ -133,12 +176,12 @@ dialog::backdrop { background: #17302cb3; }
 
 <dialog id="ficha" aria-labelledby="titulo">
   <div class="ficha">
-    <div class="foto"><img alt=""><label><input type="checkbox" id="semFundo"> Tirar o fundo</label></div>
+    <div class="foto nicho"><img alt=""><label><input type="checkbox" id="semFundo"> Tirar o fundo</label></div>
     <div class="dados">
       <h2 id="titulo"></h2>
       <div class="tipos" role="group" aria-label="Tipo da peça"></div>
-      <h3>Cor</h3>
-      <div class="cores" role="group" aria-label="Cor da peça"></div>
+      <h3>Cor: <span id="corNome"></span></h3>
+      <div class="bolas" role="group" aria-label="Cor da peça"></div>
       <label class="campo">Nome (opcional)<input id="nome" maxlength="60" autocomplete="off"></label>
       <label class="campo">Onde fica ou observação (opcional)<input id="nota" maxlength="300" autocomplete="off"></label>
       <div class="acoes"><button class="texto" id="excluir">Excluir peça</button><span><button class="texto" id="anterior">Voltar uma</button><button class="botao" id="fechar"></button></span></div>
@@ -196,15 +239,40 @@ function avisar(texto, botao, acao) {
 }
 
 // ---------- Tela ----------
-const GANCHO = '<svg class="gancho" viewBox="0 0 62 47" fill="none" stroke="#48605b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 13a6.5 6.5 0 1 1 9 6c-2 1-3 2-3 5L5 41h52L31 24"/></svg>';
-const nomeCor = id => (CORES.find(c => c.id === id) || {}).nome;
+const GANCHO = '<svg class="gancho" viewBox="0 0 62 47" fill="none" stroke="#4d4980" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 13a6.5 6.5 0 1 1 9 6c-2 1-3 2-3 5L5 41h52L31 24"/></svg>';
+const DESENHOS = {
+  camisetas: 'M17 7 5 13l4 10 5-2v20h20V21l5 2 4-10-12-6c-2 5-12 5-14 0z',
+  camisas: 'M17 7 5 13l4 10 5-2v20h20V21l5 2 4-10-12-6-7 7zM24 14v27',
+  casacos: 'M17 7 8 11 4 36h7l3-16v21h20V20l3 16h7l-4-25-9-4c-2 5-12 5-14 0zM24 11v30',
+  calcas: 'M14 6h20l3 36h-9l-4-25-4 25h-9zM14 12h20',
+  bermudas: 'M12 9h24l4 27H27l-3-14-3 14H8zM12 15h24',
+  calcados: 'M5 17l7-3c3 5 7 4 9 3l10 9c5 1 12 2 12 10H5zM5 31h37M23 25l4-4',
+  acessorios: 'M6 32c0-24 28-24 28 0h9c1 4-4 5-9 5H6zM6 32h28M20 14v-3',
+  intimas: 'M16 6h14v18l8 8c4 5-3 12-9 8L16 29zM16 13h14',
+  outros: 'M20 14a4 4 0 1 1 6 4c-2 1-2 2-2 4L6 36h36L24 22',
+};
+const desenho = (tipo, classe = '', quadro = 'viewBox="0 0 48 48"') => `<svg class="${classe}" ${quadro} aria-hidden="true"><path d="${DESENHOS[tipo]}"/></svg>`;
+const cores = Object.fromEntries(CORES.map(c => [c.id, c]));
+const nomeCor = id => (cores[id] || {}).nome;
+const tintaDaCor = c => c.hex || 'conic-gradient(from 45deg, #c0262d 25%, #f0c92f 0 50%, #2f5da8 0 75%, #3d7d4c 0)';
+// Luz do nicho na cor escolhida, sempre clara para a roupa aparecer.
+const luz = id => cores[id] && cores[id].hex && !['preto', 'cinza', 'branco'].includes(id) ? `color-mix(in oklab, ${cores[id].hex} 38%, #f1effc)` : '#dcd9f2';
+const letraSobre = hex => { const n = parseInt((hex || '#000000').slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 135 ? '#1f1d3b' : '#fff'; };
 
-function botaoCor(c, ativa, aoClicar) {
-  const bola = criar('i');
-  bola.style.background = c.hex || 'conic-gradient(#c0262d 25%, #f0c92f 0 50%, #2f5da8 0 75%, #3d7d4c 0)';
-  const b = criar('button', { type: 'button', className: 'cor', onclick: aoClicar }, bola, c.nome);
-  b.setAttribute('aria-pressed', ativa);
-  return b;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+// Anima a mudança da tela quando o navegador sabe fazer isso; senão, só muda.
+function comTransicao(mudar) {
+  if (!document.startViewTransition || calmo.matches) { mudar(); return Promise.resolve(); }
+  return document.startViewTransition(mudar).finished.catch(() => {});
+}
+async function filtrarCor(id) {
+  corAtiva = corAtiva === id ? null : id;
+  // shortcut: cada peça só desliza até o novo lugar em closets de até 80; acima disso pesa no celular.
+  const nomear = sim => document.querySelectorAll('#araras .peca').forEach(b => b.style.viewTransitionName = sim ? 'p' + b.dataset.id : '');
+  const deslizar = pecas.length <= 80;
+  if (deslizar) nomear(true);
+  await comTransicao(() => { desenhar(); if (deslizar) nomear(true); });
+  nomear(false);
 }
 
 function desenhar() {
@@ -217,44 +285,75 @@ function desenhar() {
   $('#fila p').textContent = soltas === 1 ? '1 peça ainda está sem lugar.' : soltas + ' peças ainda estão sem lugar.';
   $('#nada').hidden = !guardadas.length || visiveis.length > 0;
   $('#filtro').hidden = !guardadas.length;
-  $('#filtro').replaceChildren(...CORES.filter(c => guardadas.some(p => p.cor === c.id))
-    .map(c => botaoCor(c, c.id === corAtiva, () => { corAtiva = corAtiva === c.id ? null : c.id; desenhar(); })));
+  $('#total').textContent = guardadas.length ? `${guardadas.length} ${guardadas.length === 1 ? 'peça' : 'peças'}` : '';
+  document.body.style.setProperty('--luz', luz(corAtiva));
+  const faixa = $('.faixa');
+  faixa.classList.toggle('escolhida', !!corAtiva);
+  faixa.replaceChildren(...CORES.map(c => [c, guardadas.filter(p => p.cor === c.id).length]).filter(([, n]) => n).map(([c, n]) => {
+    const b = criar('button', { type: 'button', textContent: `${c.nome} ${n}`, onclick: () => filtrarCor(c.id) });
+    b.style.cssText = `--n:${n};color:${letraSobre(c.hex)};background:${c.hex || 'linear-gradient(100deg, #8d1f2b, #7b5a10 35%, #24508f 68%, #2c6239)'}`;
+    b.setAttribute('aria-pressed', c.id === corAtiva);
+    return b;
+  }));
 
   const ordem = p => CORES.findIndex(c => c.id === p.cor);
-  $('#araras').replaceChildren(...TIPOS.map(t => {
-    const lista = visiveis.filter(p => p.tipo === t.id).sort((a, b) => ordem(a) - ordem(b) || a.criada - b.criada);
-    if (!lista.length) return '';
-    const arara = criar('div', { className: t.prateleira ? 'prateleira' : 'vara' }, ...lista.map(p => {
-      const b = criar('button', { className: 'peca', onclick: () => abrir(p) });
-      if (!t.prateleira) b.innerHTML = GANCHO;
-      b.append(criar('img', { src: endereco(p), alt: '', loading: 'lazy', className: p.semFundo ? '' : 'inteira' }));
-      if (p.nome) b.append(criar('small', { textContent: p.nome }));
-      b.setAttribute('aria-label', [p.nome || t.nome, nomeCor(p.cor)].join(', '));
-      return b;
-    }));
-    return criar('section', {}, criar('h2', {}, t.nome + ' ', criar('span', { textContent: lista.length })), arara);
-  }));
+  const modulos = TIPOS.map(t => [t, visiveis.filter(p => p.tipo === t.id).sort((a, b) => ordem(a) - ordem(b) || a.criada - b.criada)]).filter(([, l]) => l.length);
+  $('#araras').replaceChildren(...modulos.map(([t, lista], i) => modulo(t, i, lista.length, lista.map(p => {
+    const b = criar('button', { className: 'peca', onclick: () => abrir(p, null, b) });
+    b.dataset.id = p.id;
+    if (!t.prateleira) b.innerHTML = GANCHO;
+    b.append(criar('img', { src: endereco(p), alt: '', loading: 'lazy', className: p.semFundo ? '' : 'inteira' }));
+    if (p.nome) b.append(criar('small', { textContent: p.nome }));
+    b.setAttribute('aria-label', [p.nome || t.nome, nomeCor(p.cor)].join(', '));
+    return b;
+  }))));
+}
+function modulo(t, i, n, itens) {
+  const m = criar('section', { className: 'modulo' },
+    criar('h2', {}, t.nome + ' ', criar('span', { textContent: n || '' })),
+    criar('div', { className: 'nicho' }, criar('div', { className: t.prateleira ? 'prateleira' : 'vara' }, ...itens)));
+  m.style.setProperty('--n', itens.length);
+  m.style.setProperty('--i', i);
+  return m;
 }
 
 // ---------- Ficha: serve para editar uma peça e para guardar as novas em sequência ----------
-function abrir(p, fila) {
+async function abrir(p, fila, origem) {
   sequencia = fila || null;
-  mostrar(p);
-  if (!$('#ficha').open) $('#ficha').showModal();
+  // A peça sai do cabide e cresce até a ficha.
+  const img = origem && origem.querySelector('img'), grande = $('.foto img');
+  if (img) img.style.viewTransitionName = 'peca-aberta';
+  await comTransicao(() => {
+    if (img) img.style.viewTransitionName = '';
+    mostrar(p);
+    if (!$('#ficha').open) $('#ficha').showModal();
+    if (img) grande.style.viewTransitionName = 'peca-aberta';
+  });
+  grande.style.viewTransitionName = '';
 }
 function mostrar(p) {
   atual = p;
   const pos = sequencia ? sequencia.indexOf(p) : -1;
+  $('.foto').style.setProperty('--luz', luz(p.cor));
   $('#titulo').textContent = sequencia ? `O que é esta peça? (${pos + 1} de ${sequencia.length})` : p.nome || TIPOS.find(t => t.id === p.tipo).nome;
   $('.foto img').src = endereco(p);
   $('.foto label').hidden = !p.recorte;
   $('#semFundo').checked = p.semFundo;
   $('.tipos').replaceChildren(...TIPOS.map(t => {
-    const b = criar('button', { type: 'button', className: 'tipo', textContent: t.nome, onclick: () => escolherTipo(t.id) });
+    const b = criar('button', { type: 'button', className: 'tipo', innerHTML: desenho(t.id), onclick: () => escolherTipo(t.id) });
+    b.append(t.nome);
     b.setAttribute('aria-pressed', t.id === p.tipo);
     return b;
   }));
-  $('.dados .cores').replaceChildren(...CORES.map(c => botaoCor(c, c.id === p.cor, async () => { p.cor = c.id; mostrar(p); await gravar(p); })));
+  $('.bolas').replaceChildren(...CORES.map(c => {
+    const bola = criar('i');
+    bola.style.background = tintaDaCor(c);
+    const b = criar('button', { type: 'button', className: 'bola', title: c.nome, onclick: () => { p.cor = c.id; mostrar(p); $('.bola[aria-pressed=true]').focus(); gravar(p); } }, bola);
+    b.setAttribute('aria-label', c.nome);
+    b.setAttribute('aria-pressed', c.id === p.cor);
+    return b;
+  }));
+  $('#corNome').textContent = nomeCor(p.cor).toLowerCase();
   $('#nome').value = p.nome;
   $('#nota').value = p.nota;
   $('#anterior').hidden = pos < 1;
@@ -271,7 +370,7 @@ async function escolherTipo(tipo) {
 }
 function guardarSoltas() {
   const soltas = pecas.filter(p => !p.tipo);
-  if (soltas.length) abrir(soltas[0], soltas);
+  if (soltas.length) return abrir(soltas[0], soltas);
 }
 // 'input' em vez de 'change': fechar a ficha com Esc não pode perder o que foi digitado.
 for (const campo of ['nome', 'nota']) $('#' + campo).oninput = e => { atual[campo] = e.target.value.trim(); gravar(atual); };
@@ -330,7 +429,7 @@ async function receber(arquivos) {
   $('#adicionar').disabled = false;
   if (novas === arquivos.length) $('#aviso').hidden = true;
   desenhar();
-  if (novas) guardarSoltas();
+  if (novas) await guardarSoltas();
   if (falhas) avisar(`${falhas} ${falhas === 1 ? 'foto não abriu' : 'fotos não abriram'}. Use JPG, PNG ou WebP.`);
 }
 $('#fotos').onchange = e => { const lista = [...e.target.files]; e.target.value = ''; receber(lista); };
@@ -373,7 +472,13 @@ $('#arquivo').onchange = async e => {
 };
 
 // ---------- Início ----------
-$('#vazio .vara').innerHTML = GANCHO.repeat(3);
+$('.mostruario').append(...[['camisetas', ['camisetas', 'camisetas', 'camisetas']], ['casacos', ['casacos', 'casacos']], ['calcas', ['calcas', 'calcas']], ['calcados', ['calcados', 'calcados']]]
+  .map(([id, itens], i) => {
+    const t = TIPOS.find(x => x.id === id);
+    return modulo(t, i, 0, itens.map(x => criar('div', { className: 'peca', innerHTML: (t.prateleira ? '' : GANCHO) + desenho(x, 'silhueta', t.prateleira ? 'viewBox="4 0 41 36" preserveAspectRatio="xMidYMax"' : 'viewBox="3 5.5 42 38" preserveAspectRatio="xMidYMin"') })));
+  }));
+document.body.classList.add('ligando');
+setTimeout(() => document.body.classList.remove('ligando'), 1800);
 noBanco('readonly', s => s.getAll()).then(lista => { pecas = lista; desenhar(); })
   .catch(() => avisar('Este navegador não deixou abrir o closet. Saia da janela anônima e tente de novo.'));
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

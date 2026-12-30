@@ -8,4 +8,4 @@ Mostra todas as suas roupas penduradas na tela, para não precisar abrir o guard
 - **Salvar backup** gera um arquivo com tudo; **Abrir backup** em outro aparelho junta as peças, e a versão mais nova de cada uma vence.
 - Testes: `node teste.js`
 
-Letra: Familjen Grotesk (licença SIL OFL 1.1).
+Letra: Outfit (licença SIL OFL 1.1).

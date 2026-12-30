@@ -47,10 +47,12 @@ assert.strictEqual(ids('gaveta', 'azul'), '');
 // Backup
 assert.throws(() => L.lerBackup('oi'));
 assert.throws(() => L.lerBackup('{"app":"outro","pecas":[]}'));
-const lidas = L.lerBackup(JSON.stringify({ app: 'closet-virtual', pecas: [
+const { pecas: lidas, looks } = L.lerBackup(JSON.stringify({ app: 'closet-virtual', pecas: [
   { id: 'a', tipo: 'inventado', cor: 'azul', foto: 'data:image/jpeg;base64,AA', semFundo: true },
   { id: 'b', foto: 'https://exemplo.com/x.jpg' },
-] }));
+], looks: [['a', 'b'], [1], 'x', []] }));
+assert.deepStrictEqual(looks, [['a', 'b']]);
+assert.deepStrictEqual(L.lerLooks(null), []);
 assert.strictEqual(lidas.length, 1);
 assert.strictEqual(lidas[0].tipo, null);
 assert.strictEqual(lidas[0].semFundo, false);

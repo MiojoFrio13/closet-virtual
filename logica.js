@@ -116,13 +116,16 @@
     });
   }
 
+  // Um look é uma lista de até 3 ids de peças.
+  const lerLooks = lista => Array.isArray(lista) ? lista.filter(l => Array.isArray(l) && l.length > 0 && l.length <= 3 && l.every(id => typeof id === 'string')) : [];
+
   // Confere um backup antes de gravar. Lança erro se o arquivo não for do closet.
   function lerBackup(texto) {
     let dados;
     try { dados = JSON.parse(texto); } catch { throw new Error('Este arquivo não é um backup do closet.'); }
     if (!dados || dados.app !== 'closet-virtual' || !Array.isArray(dados.pecas)) throw new Error('Este arquivo não é um backup do closet.');
     const imagem = s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(s);
-    return dados.pecas.filter(p => p && typeof p.id === 'string' && imagem(p.foto)).map(p => ({
+    const pecas = dados.pecas.filter(p => p && typeof p.id === 'string' && imagem(p.foto)).map(p => ({
       id: p.id,
       tipo: TIPOS.some(t => t.id === p.tipo) ? p.tipo : null,
       cor: CORES.some(c => c.id === p.cor) ? p.cor : 'estampado',
@@ -134,8 +137,9 @@
       criada: Number(p.criada) || 0,
       alterada: Number(p.alterada) || 0,
     }));
+    return { pecas, looks: lerLooks(dados.looks) };
   }
 
-  const api = { TIPOS, CORES, nomeDaCor, corDominante, recortar, filtrar, lerBackup };
+  const api = { TIPOS, CORES, nomeDaCor, corDominante, recortar, filtrar, lerLooks, lerBackup };
   if (typeof module !== 'undefined') module.exports = api; else raiz.Logica = api;
 })(this);

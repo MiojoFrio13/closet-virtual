@@ -57,4 +57,25 @@ assert.strictEqual(lidas.length, 1);
 assert.strictEqual(lidas[0].tipo, null);
 assert.strictEqual(lidas[0].semFundo, false);
 
+// Força do recorte: peça parecida com o fundo some na força alta e fica na baixa
+px = cena(() => [225, 225, 225], [195, 195, 195]);
+assert.deepStrictEqual(L.recortar(px, w, h, 10, true), { x: 30, y: 20, w: 40, h: 60 });
+px = cena(() => [225, 225, 225], [195, 195, 195]);
+assert.strictEqual(L.recortar(px, w, h, 90, true), null);
+
+// Relevo: zero fora e na borda alto no miolo
+px = cena(() => [230, 230, 230], [40, 70, 150]);
+assert.strictEqual(L.jaRecortada(px), false);
+L.recortar(px, w, h);
+assert.strictEqual(L.jaRecortada(px), true);
+const z = L.relevo(px, w, h);
+assert.strictEqual(z[0], 0);
+assert(z[50 * w + 50] > 0.9 && z[50 * w + 31] < z[50 * w + 40]);
+
+// Usos
+const usos = L.lerUsos({ '2026-12-29': ['a', 'b'], '2026-12-30': ['a'], ontem: ['a'], '2026-12-28': 'x' });
+assert.deepStrictEqual(L.diasDeUso(usos, 'a'), ['2026-12-29', '2026-12-30']);
+assert(L.jaUsados(usos, 'a', 'b') && !L.jaUsados(usos, 'a', 'c'));
+assert.deepStrictEqual(L.lerUsos(null), {});
+
 console.log('Tudo certo.');

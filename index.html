@@ -141,7 +141,8 @@ dialog::backdrop { background: #15132ed9; }
 .trilho:last-child .opcao img { object-position: bottom; }
 @supports (animation-timeline: view(inline)) {
   .opcao img { animation: foco linear both; animation-timeline: view(inline); }
-  @keyframes foco { 0%, 22% { opacity: .16; transform: scale(.68); } 50% { opacity: 1; transform: none; } 78%, 100% { opacity: .16; transform: scale(.68); } }
+  /* Fora do centro, a peça desce e inclina: a fita vira a borda de uma roda. */
+  @keyframes foco { 0%, 18% { opacity: .1; transform: translateY(26%) rotate(24deg) scale(.6); } 50% { opacity: 1; transform: none; } 82%, 100% { opacity: .1; transform: translateY(26%) rotate(-24deg) scale(.6); } }
 }
 .trilho .seta { position: absolute; z-index: 1; top: calc(50% - 22px); width: 44px; height: 44px; border: 0; border-radius: 50%; background: #1f1d3bd9; color: #fff; display: grid; place-items: center; }
 .seta svg { width: 18px; height: 18px; } .seta.antes { left: 12px; } .seta.depois { right: 12px; }
@@ -156,6 +157,50 @@ dialog::backdrop { background: #15132ed9; }
 .salvo img { max-width: 100%; min-height: 0; flex: 0 1 auto; object-fit: contain; }
 .salvo .tirar { position: absolute; top: -8px; right: -8px; width: 32px; height: 32px; border: 3px solid var(--painel); border-radius: 50%; background: var(--claro); color: var(--tinta); line-height: 1; padding: 0; }
 .dados .dica { color: var(--apagada); margin: 0; max-width: 40ch; }
+
+.trilho .trava { position: absolute; z-index: 1; top: 10px; right: 12px; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 9px; border: 0; border-radius: 18px; background: #1f1d3b1f; color: var(--tinta); font-size: 14px; font-weight: 500; transition: background-color .2s, color .2s; }
+.trava svg { width: 16px; height: 16px; } .trava[aria-pressed=true] { background: var(--movel); color: #fff; }
+.trava path:last-child { transition: transform .25s; transform-origin: 13px 8px; } .trava[aria-pressed=false] path:last-child { transform: rotate(32deg); }
+.icone { width: 46px; padding: 0; justify-content: center; }
+.icone[aria-pressed=true] { background: var(--claro); color: var(--tinta); }
+.possiveis { margin: -8px 0 16px; color: var(--apagada); }
+.abas { display: flex; gap: 22px; margin: 22px 0 14px; border-bottom: 1px solid var(--borda); }
+.abas button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--apagada); }
+.abas button[aria-selected=true] { color: var(--claro); border-color: var(--lilas); }
+.painel { flex: 1; min-height: 0; }
+.mapa { overflow: auto; max-height: 100%; padding: 3px; }
+.mapa table { border-collapse: separate; border-spacing: 4px; margin: -4px; }
+.mapa th { padding: 0; width: 38px; height: 42px; } .mapa th img { display: block; width: 36px; height: 40px; object-fit: contain; background: #dcd9f2; border-radius: 6px; padding: 3px; }
+.mapa td { padding: 0; }
+.par { position: relative; display: block; width: 38px; height: 42px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 1px #ffffff2e; transition: transform .15s; }
+.par i { display: block; height: 50%; } .par:hover { transform: scale(1.12); }
+.par.usado::after { content: ''; position: absolute; inset: calc(50% - 6px); width: 12px; height: 12px; margin-inline: auto; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--tinta); }
+.par[aria-current=true] { outline: 3px solid var(--lilas); outline-offset: 1px; }
+.dias { list-style: none; margin: 0; padding: 0; }
+.dias li { display: flex; align-items: center; gap: 14px; min-height: 58px; border-bottom: 1px solid #45427a80; }
+.dias .dia { width: 74px; } .dias .hoje .dia { color: var(--lilas); font-weight: 500; }
+.dias button:not(.texto) { display: flex; gap: 4px; padding: 4px 8px; border: 0; border-radius: 8px; background: #dcd9f2; } .dias img { height: 40px; width: 34px; object-fit: contain; }
+.dias .texto { margin-left: auto; font-size: 14px; }
+.dias small { color: var(--apagada); font-size: 14px; }
+
+/* Cesto de roupa suja */
+.cesto .nicho { background: linear-gradient(#1f1d3b00 60%, #1f1d3b59), repeating-linear-gradient(90deg, #8f8bb8 0 10px, #827eae 10px 20px); }
+.cesto .nicho::before { height: 0; box-shadow: none; }
+.cesto .prateleira { background-image: none; --cel-a: 150px; } .cesto .peca { padding-top: 14px; } .cesto .peca img { filter: saturate(.35) drop-shadow(0 3px 3px #1f1d3b73); }
+.cesto .peca:nth-child(odd) img { rotate: -7deg; } .cesto .peca:nth-child(even) img { rotate: 6deg; }
+.cesto h2 { display: flex; width: auto; align-items: center; gap: 8px; margin-top: -8px; } .cesto h2 .texto { margin-left: auto; font-size: 15px; font-weight: 400; }
+
+/* Look em 3D */
+#tresD { width: min(620px, 100vw); overflow: hidden; }
+#tresD .nicho { height: min(800px, 100dvh); padding: 0; border-radius: 0; color: var(--tinta); }
+#tresD canvas { flex: 1; min-height: 0; width: 100%; touch-action: none; cursor: grab; position: relative; } #tresD canvas:active { cursor: grabbing; }
+#tresD .chao { position: absolute; left: 25%; right: 25%; bottom: 92px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, #1f1d3b80, transparent); }
+#tresD .acoes { position: relative; margin: 0; padding: 10px 20px 20px; } #tresD .acoes p { margin: 0; font-weight: 500; }
+#tresD .botao { background: var(--movel); color: #fff; }
+
+.forca { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
+.foto .forca input { width: 170px; }
+#uso { margin: -10px 0 16px; color: var(--apagada); }
 
 /* Filtro de cor: nichos mudam de tamanho e as peças deslizam. */
 ::view-transition { pointer-events: none; }
@@ -180,7 +225,9 @@ dialog::backdrop { background: #15132ed9; }
   .dados { padding: 18px 14px; } .dados h2 { font-size: 22px; margin-bottom: 12px; }
   .tipo { min-height: 74px; }
   #look[open] { grid-template-columns: 1fr; grid-template-rows: 1fr auto; height: 100dvh; }
-  #look .dados { max-height: 48dvh; padding-block: 14px; } #look .dados h2 { margin-bottom: 8px; } #look h3 { margin-top: 12px; } #look .acoes { margin-top: 8px; }
+  .abas { margin: 8px 0 8px; } .painel { flex: none; height: 134px; overflow-y: auto; } .possiveis { display: none; } #look .botao { padding: 0 14px; min-height: 44px; } #look .icone { width: 44px; padding: 0; } .botoes { gap: 6px; } .trilho .trava { min-height: 32px; font-size: 13px; }
+  #look .dados { max-height: 52dvh; padding-block: 14px; } #look .dados h2 { margin-bottom: 8px; } #look .acoes { margin-top: 8px; }
+  .provador { padding-inline: 0; } #tresD .nicho { height: 100dvh; }
   .fita { --item: 150px; } .trilho:last-child .fita { --item: 120px; }
   .salvos { flex-wrap: nowrap; overflow-x: auto; padding: 8px 8px 4px 0; flex: none; } .salvo { flex: none; } .salvo > button:first-child { width: 70px; height: 104px; }
 }
@@ -223,15 +270,16 @@ dialog::backdrop { background: #15132ed9; }
 
 <dialog id="ficha" aria-labelledby="titulo">
   <div class="ficha">
-    <div class="foto nicho"><img alt=""><label><input type="checkbox" id="semFundo"> Tirar o fundo</label></div>
+    <div class="foto nicho"><img alt=""><label><input type="checkbox" id="semFundo"> Tirar o fundo</label><label class="forca">Quanto recortar <input type="range" id="forca" min="0" max="100" step="2"></label></div>
     <div class="dados">
       <h2 id="titulo" tabindex="-1" autofocus></h2>
+      <p id="uso"></p>
       <div class="tipos" role="group" aria-label="Tipo da peça"></div>
       <h3>Cor: <span id="corNome"></span></h3>
       <div class="bolas" role="group" aria-label="Cor da peça"></div>
       <label class="campo">Nome (opcional)<input id="nome" maxlength="60" autocomplete="off"></label>
       <label class="campo">Onde fica ou observação (opcional)<input id="nota" maxlength="300" autocomplete="off"></label>
-      <div class="acoes"><button class="texto" id="excluir">Excluir peça</button><span><button class="texto" id="anterior">Voltar uma</button><button class="botao" id="fechar"></button></span></div>
+      <div class="acoes"><span><button class="texto" id="excluir">Excluir peça</button><button class="texto" id="sujar"></button></span><span><button class="texto" id="anterior">Voltar uma</button><button class="botao" id="fechar"></button></span></div>
     </div>
   </div>
 </dialog>
@@ -239,18 +287,20 @@ dialog::backdrop { background: #15132ed9; }
   <div class="provador nicho"></div>
   <div class="dados">
     <h2 id="tituloLook" tabindex="-1" autofocus>Montar look</h2>
-    <div class="botoes"><button class="botao cheio" id="sortear"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h3c4 0 4 8 8 8h3M2 13h3c1.5 0 2.5-1 3.3-2.400M10 7.200C10.7 6 11.6 5 13 5h3M14 2.5 16.5 5 14 7.500M14 10.500l2.5 2.5-2.5 2.5"/></svg>Sortear</button><button class="botao" id="salvarLook">Salvar look</button></div>
-    <h3>Looks salvos</h3>
-    <div class="salvos"></div>
+    <p class="possiveis"></p>
+    <div class="botoes"><button class="botao cheio" id="sortear"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h3c4 0 4 8 8 8h3M2 13h3c1.5 0 2.5-1 3.3-2.400M10 7.200C10.7 6 11.6 5 13 5h3M14 2.5 16.5 5 14 7.500M14 10.500l2.5 2.5-2.5 2.5"/></svg>Sortear</button><button class="botao" id="vestir">Vestir hoje</button><button class="botao" id="ver3d">Ver em 3D</button><button class="botao" id="salvarLook">Salvar look</button><button class="botao icone" id="som" aria-pressed="false" aria-label="Som das rodas" title="Som das rodas"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7v4h3l4 3V4L5 7zM12 6.5c1.3 1.400 1.3 3.600 0 5M14.3 4.3c2.5 2.6 2.5 6.8 0 9.4"/></svg></button></div>
+    <div class="abas" role="tablist"><button role="tab" data-aba="salvos">Salvos</button><button role="tab" data-aba="mapa">Combinações</button><button role="tab" data-aba="dias">Últimos dias</button></div>
+    <div class="painel" role="tabpanel"></div>
     <div class="acoes"><span></span><button class="botao" id="fecharLook">Pronto</button></div>
   </div>
 </dialog>
+<dialog id="tresD" aria-label="Look em 3D"><div class="nicho"><div class="chao"></div><canvas></canvas><div class="acoes"><p>Arraste para girar</p><button class="botao" id="fechar3d">Pronto</button></div></div></dialog>
 <div id="ceu" popover="manual" aria-hidden="true"></div>
 <div id="aviso" role="status" hidden></div>
 
 <script src="logica.js"></script>
 <script>
-const { TIPOS, CORES, corDominante, recortar, filtrar, lerBackup } = Logica;
+const { TIPOS, CORES, corDominante, recortar, caixaDaPeca, jaRecortada, relevo, filtrar, lerLooks, lerUsos, diasDeUso, jaUsados, lerBackup } = Logica;
 const $ = s => document.querySelector(s);
 const criar = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 
@@ -290,7 +340,7 @@ function avisar(texto, botao, acao) {
   a.replaceChildren(texto);
   if (botao) a.append(criar('button', { className: 'texto', textContent: botao, onclick: () => { a.hidden = true; acao(); } }));
   // Com a ficha aberta, o aviso precisa morar dentro dela para aparecer por cima.
-  (document.querySelector('dialog[open]') || document.body).append(a);
+  ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(a);
   a.hidden = false;
   clearTimeout(relogio);
   relogio = setTimeout(() => a.hidden = true, botao ? 8000 : 5000);
@@ -372,9 +422,16 @@ function balancar(botao, atraso = 0) {
 }
 
 let vez = 0;
-async function filtrarCor(id) {
+const filtrarCor = id => { corAtiva = corAtiva === id ? null : id; return redesenhar(); };
+async function lavarTudo() {
+  const lavadas = pecas.filter(p => p.suja);
+  lavadas.forEach(p => p.suja = false);
+  await redesenhar();
+  lavadas.forEach((p, i) => { gravar(p); balancar(nos.get(p.id)?.b, i * 60); });
+  avisar(lavadas.length === 1 ? 'A peça voltou para o cabide.' : `${lavadas.length} peças voltaram para o lugar.`);
+}
+async function redesenhar() {
   const minha = ++vez;
-  corAtiva = corAtiva === id ? null : id;
   if (!document.startViewTransition || calmo.matches) return desenhar();
   // shortcut: cada peça só desliza até o novo lugar em closets de até 80; acima disso pesa no celular.
   const deslizar = pecas.length <= 80;
@@ -398,7 +455,7 @@ async function filtrarCor(id) {
 // O elemento de cada peça é reaproveitado: recriar faria as fotos piscarem a cada mudança.
 const nos = new Map();
 function elemento(p, t) {
-  const chave = [p.tipo, p.cor, p.nome, p.semFundo].join('|'), pronto = nos.get(p.id);
+  const chave = [p.tipo, p.cor, p.nome, p.suja, endereco(p)].join('|'), pronto = nos.get(p.id);
   if (pronto && pronto.chave === chave) return pronto.b;
   const img = criar('img', { src: endereco(p), alt: '', loading: 'lazy', className: p.semFundo ? '' : 'inteira' });
   const pendura = criar('span', { className: 'pendura' });
@@ -408,7 +465,7 @@ function elemento(p, t) {
   b.onpointerenter = e => { if (e.pointerType === 'mouse') balancar(b); };
   b.dataset.id = p.id;
   if (p.nome) b.append(criar('small', { textContent: p.nome }));
-  b.setAttribute('aria-label', [p.nome || t.nome, nomeCor(p.cor)].join(', '));
+  b.setAttribute('aria-label', [p.nome || t.nome, nomeCor(p.cor), p.suja && 'no cesto'].filter(Boolean).join(', '));
   nos.set(p.id, { chave, b, img });
   return b;
 }
@@ -435,8 +492,15 @@ function desenhar() {
   }));
 
   const ordem = p => CORES.findIndex(c => c.id === p.cor);
-  const modulos = TIPOS.map(t => [t, visiveis.filter(p => p.tipo === t.id).sort((a, b) => ordem(a) - ordem(b) || a.criada - b.criada)]).filter(([, l]) => l.length);
+  const modulos = TIPOS.map(t => [t, visiveis.filter(p => p.tipo === t.id && !p.suja).sort((a, b) => ordem(a) - ordem(b) || a.criada - b.criada)]).filter(([, l]) => l.length);
   $('#araras').replaceChildren(...modulos.map(([t, lista], i) => modulo(t, i, lista.length, lista.map(p => elemento(p, t)))));
+  const sujas = visiveis.filter(p => p.suja);
+  if (sujas.length) {
+    const cesto = modulo({ id: 'cesto', nome: 'Cesto de roupa suja', prateleira: true }, modulos.length, sujas.length, sujas.map(p => elemento(p, { ...TIPOS.find(t => t.id === p.tipo), prateleira: true })));
+    cesto.classList.add('cesto');
+    cesto.querySelector('h2').append(criar('button', { className: 'texto', textContent: 'Lavei tudo', onclick: lavarTudo }));
+    $('#araras').append(cesto);
+  }
   $('#montar').hidden = !guardadas.length;
 }
 function modulo(t, i, n, itens) {
@@ -512,7 +576,13 @@ function mostrar(p) {
   $('.foto').style.setProperty('--luz', luz(p.cor));
   $('#titulo').textContent = sequencia ? `O que é esta peça? (${pos + 1} de ${sequencia.length})` : p.nome || TIPOS.find(t => t.id === p.tipo).nome;
   $('.foto img').src = endereco(p);
-  $('.foto label').hidden = !p.recorte;
+  $('.forca').hidden = !p.semFundo;
+  $('#forca').value = p.forca ?? 50;
+  $('#sujar').hidden = !p.tipo;
+  $('#sujar').textContent = p.suja ? 'Tirar do cesto' : 'Pôr no cesto';
+  const usosDela = diasDeUso(usos, p.id);
+  $('#uso').hidden = !!sequencia;
+  $('#uso').textContent = usosDela.length ? `Usada ${usosDela.length} ${usosDela.length === 1 ? 'vez' : 'vezes'}, a última ${quando(usosDela.at(-1))}.` : 'Ainda sem uso registrado.';
   $('#semFundo').checked = p.semFundo;
   $('.tipos').replaceChildren(...TIPOS.map(t => {
     const b = criar('button', { type: 'button', className: 'tipo', innerHTML: desenho(t.id), onclick: () => escolherTipo(t.id) });
@@ -556,7 +626,34 @@ function guardarSoltas() {
 }
 // 'input' em vez de 'change': fechar a ficha com Esc não pode perder o que foi digitado.
 for (const campo of ['nome', 'nota']) $('#' + campo).oninput = e => { atual[campo] = e.target.value.trim(); gravar(atual); };
-$('#semFundo').onchange = e => { atual.semFundo = e.target.checked; $('.foto img').src = endereco(atual); gravar(atual); };
+$('#semFundo').onchange = async e => {
+  const p = atual;
+  if (!e.target.checked || p.recorte) p.semFundo = e.target.checked; else return refazerRecorte(p);
+  mostrar(p); gravar(p);
+};
+let pedido = null, recortando = false;
+$('#forca').oninput = e => refazerRecorte(atual, Number(e.target.value));
+// Só o último valor do controle importa: os do meio são pulados enquanto um recorte roda.
+async function refazerRecorte(p, forca) {
+  // Sem força escolhida, vai da mais forte à mais leve até a peça sobrar inteira.
+  pedido = { p, forcas: forca == null ? [50, 32, 18, 10] : [forca] };
+  if (recortando) return;
+  recortando = true;
+  try {
+    while (pedido) {
+      const { p, forcas } = pedido; pedido = null;
+      const tela = await paraTela(p.foto), px = tela.getContext('2d').getImageData(0, 0, tela.width, tela.height);
+      let area, forca;
+      for (forca of forcas) if ((area = recortar(px.data, tela.width, tela.height, forca, true))) break;
+      if (!area) { if (!pedido) { avisar(p.recorte ? 'Com essa força some a peça toda. Volte um pouco.' : 'O fundo desta foto não é liso o bastante para recortar.'); if (atual === p) $('#semFundo').checked = p.semFundo; } continue; }
+      p.recorte = await recorteDe(px, area);
+      p.forca = forca; p.semFundo = true;
+      if (atual === p) { $('.foto img').src = endereco(p); $('.forca').hidden = false; $('#forca').value = pedido ? pedido.forcas[0] : forca; }
+      if (!pedido) await gravar(p);
+    }
+  } finally { recortando = false; }
+}
+$('#sujar').onclick = () => { atual.suja = !atual.suja; gravar(atual); fechar(); };
 $('#anterior').onclick = () => mostrar(sequencia[sequencia.indexOf(atual) - 1]);
 $('#fechar').onclick = fechar;
 $('#ficha').oncancel = e => { if (e.cancelable) { e.preventDefault(); fechar(); } };
@@ -584,7 +681,18 @@ const PARTES = [
   { nome: 'calçado', tipos: ['calcados'], falta: 'Falta um calçado' },
 ];
 let looks = [];
-try { looks = Logica.lerLooks(JSON.parse(localStorage.getItem('closet-looks'))); } catch {}
+try { looks = lerLooks(JSON.parse(localStorage.getItem('closet-looks'))); } catch {}
+let usos = {};
+try { usos = lerUsos(JSON.parse(localStorage.getItem('closet-usos'))); } catch {}
+function guardarUsos() {
+  try { localStorage.setItem('closet-usos', JSON.stringify(usos)); }
+  catch { avisar('Não deu para salvar o uso neste navegador.'); }
+}
+const diaDe = (atras = 0) => { const d = new Date(); d.setDate(d.getDate() - atras); return d.toLocaleDateString('sv'); };
+function quando(dia) {
+  const dias = Math.round((new Date(diaDe() + 'T12:00') - new Date(dia + 'T12:00')) / 864e5);
+  return dias < 1 ? 'hoje' : dias === 1 ? 'ontem' : dias < 60 ? `há ${dias} dias` : `há ${Math.round(dias / 30)} meses`;
+}
 function guardarLooks() {
   try { localStorage.setItem('closet-looks', JSON.stringify(looks)); }
   catch { avisar('Não deu para salvar o look neste navegador.'); }
@@ -611,10 +719,26 @@ function girar(f, destino, duracao) {
   requestAnimationFrame(passo);
 }
 const SETA = d => `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const CADEADO = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h10v7H4z"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg>';
+// Estalo curto a cada peça que passa, como uma catraca. Começa desligado.
+let audio = null;
+function estalo() {
+  if (!audio || audio.state !== 'running') return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = 'triangle'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(260, t + .035);
+  g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .05);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .06);
+}
+$('#som').onclick = e => {
+  const ligar = !audio || audio.state !== 'running';
+  audio ??= new AudioContext();
+  if (ligar) audio.resume().then(estalo); else audio.suspend();
+  e.currentTarget.setAttribute('aria-pressed', ligar);
+};
 function abrirProvador() {
   $('.provador').replaceChildren(...PARTES.map(parte => {
-    const lista = pecas.filter(p => parte.tipos.includes(p.tipo));
-    if (!lista.length) return criar('div', { className: 'trilho' }, criar('div', { className: 'falta', innerHTML: desenho(parte.tipos[0], 'silhueta') }, parte.falta));
+    const todas = pecas.filter(p => parte.tipos.includes(p.tipo)), lista = todas.filter(p => !p.suja);
+    if (!lista.length) return criar('div', { className: 'trilho' }, criar('div', { className: 'falta', innerHTML: desenho(parte.tipos[0], 'silhueta') }, todas.length ? 'Está tudo no cesto' : parte.falta));
     const fita = criar('div', { className: 'fita', tabIndex: 0 }, ...lista.map(p => {
       const o = criar('div', { className: 'opcao' }, criar('img', { src: endereco(p), alt: [p.nome || TIPOS.find(t => t.id === p.tipo).nome, nomeCor(p.cor)].join(', ') }));
       o.dataset.id = p.id;
@@ -623,32 +747,117 @@ function abrirProvador() {
     fita.setAttribute('role', 'group');
     fita.setAttribute('aria-label', 'Escolher ' + parte.nome);
     fita.onpointerdown = fita.onwheel = () => { giros.delete(fita); fita.style.scrollSnapType = ''; };
+    let ultima = 0;
+    fita.onscroll = () => {
+      const agora = posicao(fita);
+      if (agora === ultima) return;
+      ultima = agora; estalo(); marcarAtual();
+    };
+    const trava = criar('button', { type: 'button', className: 'trava', innerHTML: CADEADO + 'Travar', onclick: () => {
+      const sim = fita.toggleAttribute('data-travada');
+      trava.setAttribute('aria-pressed', sim); trava.lastChild.data = sim ? 'Travada' : 'Travar';
+    } });
+    trava.setAttribute('aria-pressed', false);
+    trava.setAttribute('aria-label', 'Travar no sorteio: ' + parte.nome);
     const seta = (classe, lado, rotulo, d) => {
       const b = criar('button', { type: 'button', className: 'seta ' + classe, innerHTML: SETA(d), onclick: () => girar(fita, (posicao(fita) + lado + lista.length) % lista.length, 520) });
       b.setAttribute('aria-label', `${rotulo}: ${parte.nome}`);
       return b;
     };
-    return criar('div', { className: 'trilho' }, fita, ...(lista.length > 1 ? [seta('antes', -1, 'Anterior', 'M11 3 5 9l6 6'), seta('depois', 1, 'Próxima', 'm7 3 6 6-6 6')] : []));
+    return criar('div', { className: 'trilho' }, fita, ...(lista.length > 1 ? [seta('antes', -1, 'Anterior', 'M11 3 5 9l6 6'), seta('depois', 1, 'Próxima', 'm7 3 6 6-6 6'), trava] : []));
   }));
   $('#sortear').disabled = !fitas().some(f => f.children.length > 1);
-  $('#salvarLook').disabled = !fitas().length;
-  desenharLooks();
+  $('#salvarLook').disabled = $('#ver3d').disabled = $('#vestir').disabled = !fitas().length;
+  const total = fitas().reduce((n, f) => n * f.children.length, 1);
+  $('.possiveis').textContent = fitas().length ? `${total.toLocaleString('pt-BR')} ${total === 1 ? 'look possível' : 'looks possíveis'} com o que está limpo` : 'Nenhuma peça limpa para montar um look';
+  trocarAba('salvos');
+  marcarHoje();
   $('#look').showModal();
   moverJanela($('#look'), true);
+  const deHoje = usos[diaDe()];
+  if (deHoje) vestirNasFitas(deHoje, 0);
 }
 async function fecharProvador() {
   const limpar = await moverJanela($('#look'), false);
   $('#look').close();
   if (limpar) limpar();
 }
+let aba = 'salvos';
+function trocarAba(nova) {
+  aba = nova;
+  document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.aba === aba));
+  const p = $('.painel');
+  p.replaceChildren();
+  if (aba === 'salvos') { p.append(criar('div', { className: 'salvos' })); desenharLooks(); }
+  if (aba === 'mapa') desenharMapa(p);
+  if (aba === 'dias') desenharDias(p);
+}
+document.querySelectorAll('.abas button').forEach(b => b.onclick = () => trocarAba(b.dataset.aba));
+
+const descrever = p => p.nome || `${TIPOS.find(t => t.id === p.tipo)?.nome} ${nomeCor(p.cor).toLowerCase()}`;
+const vivas = ids => ids.map(id => pecas.find(p => p.id === id)).filter(Boolean);
+function vestirNasFitas(ids, duracao = 700) {
+  fitas().forEach((f, k) => {
+    const alvo = [...f.children].findIndex(o => ids.includes(o.dataset.id));
+    if (alvo < 0) return;
+    if (duracao) girar(f, alvo, duracao + k * 120); else f.scrollLeft = alvo * larguraItem(f);
+  });
+  const sujas = vivas(ids).filter(p => p.suja).length;
+  if (sujas && duracao) avisar(sujas === 1 ? '1 peça deste look está no cesto.' : `${sujas} peças deste look estão no cesto.`);
+}
+
+// Cada quadradinho é uma parte de cima com uma de baixo, nas cores das duas.
+function desenharMapa(p) {
+  const de = parte => pecas.filter(x => PARTES[parte].tipos.includes(x.tipo) && !x.suja);
+  const cimas = de(0), baixos = de(1);
+  if (!cimas.length || !baixos.length) return p.append(criar('p', { className: 'dica', textContent: 'O mapa aparece quando houver uma peça de cima e uma de baixo limpas.' }));
+  const foto = x => criar('th', {}, criar('img', { src: endereco(x), alt: descrever(x) }));
+  let feitos = 0;
+  const linhas = cimas.map(c => criar('tr', {}, foto(c), ...baixos.map(b => {
+    const usado = jaUsados(usos, c.id, b.id), [i1, i2] = [criar('i'), criar('i')];
+    feitos += usado;
+    i1.style.background = tintaDaCor(cores[c.cor]); i2.style.background = tintaDaCor(cores[b.cor]);
+    const q = criar('button', { type: 'button', className: 'par' + (usado ? ' usado' : ''), onclick: () => vestirNasFitas([c.id, b.id]) }, i1, i2);
+    q.dataset.par = c.id + ' ' + b.id;
+    q.setAttribute('aria-label', `${descrever(c)} com ${descrever(b)}${usado ? ', já usado' : ''}`);
+    return criar('td', {}, q);
+  })));
+  p.append(criar('p', { className: 'dica', textContent: `${feitos} de ${cimas.length * baixos.length} combinações já usadas. Toque numa para vestir.` }),
+    criar('div', { className: 'mapa' }, criar('table', {}, criar('tr', {}, criar('td'), ...baixos.map(foto)), ...linhas)));
+  marcarAtual();
+}
+function marcarAtual() {
+  if (aba !== 'mapa' || !fitas().length) return;
+  const ids = lookAtual();
+  document.querySelectorAll('.par').forEach(q => q.setAttribute('aria-current', q.dataset.par.split(' ').every(id => ids.includes(id))));
+}
+function desenharDias(p) {
+  p.append(criar('ol', { className: 'dias' }, ...Array.from({ length: 7 }, (_, i) => {
+    const dia = diaDe(i), ps = vivas(usos[dia] || []);
+    const nome = i === 0 ? 'Hoje' : i === 1 ? 'Ontem' : new Date(dia + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long' }).split('-')[0];
+    const b = ps.length ? criar('button', { type: 'button', onclick: () => vestirNasFitas(usos[dia]) }, ...ps.map(x => criar('img', { src: endereco(x), alt: descrever(x) }))) : criar('small', { textContent: i ? 'Sem registro' : 'Toque em Vestir hoje para registrar' });
+    const li = criar('li', { className: i ? '' : 'hoje' }, criar('span', { className: 'dia', textContent: nome[0].toUpperCase() + nome.slice(1) }), b);
+    if (ps.some(x => !x.suja) && i < 2) li.append(criar('button', { type: 'button', className: 'texto', textContent: 'Pôr no cesto', onclick: () => porNoCesto(usos[dia]) }));
+    return li;
+  })));
+}
+const marcarHoje = () => $('#vestir').textContent = usos[diaDe()] ? 'Trocar o de hoje' : 'Vestir hoje';
+$('#vestir').onclick = () => {
+  const ids = lookAtual(), dia = diaDe();
+  usos[dia] = ids; guardarUsos(); marcarHoje(); trocarAba('dias');
+  avisar('Look de hoje registrado.');
+};
+async function porNoCesto(ids) {
+  for (const p of vivas(ids)) { p.suja = true; await gravar(p); }
+  await fecharProvador(); await redesenhar();
+  avisar('Peças no cesto. Elas ficam fora do sorteio até você lavar.');
+}
 function desenharLooks() {
-  const vivos = looks.map(l => [l, l.map(id => pecas.find(p => p.id === id)).filter(Boolean)]).filter(([, ps]) => ps.length);
+  if (aba !== 'salvos') return;
+  const vivos = looks.map(l => [l, vivas(l)]).filter(([, ps]) => ps.length);
   $('.salvos').replaceChildren(...vivos.map(([l, ps], i) => {
-    const abrirLook = criar('button', { type: 'button', onclick: () => fitas().forEach((f, k) => {
-      const alvo = [...f.children].findIndex(o => l.includes(o.dataset.id));
-      if (alvo >= 0) girar(f, alvo, 700 + k * 120);
-    }) }, ...ps.map(p => criar('img', { src: endereco(p), alt: '' })));
-    abrirLook.setAttribute('aria-label', `Vestir look ${i + 1}: ` + ps.map(p => p.nome || `${TIPOS.find(t => t.id === p.tipo)?.nome} ${nomeCor(p.cor)}`).join(', '));
+    const abrirLook = criar('button', { type: 'button', onclick: () => vestirNasFitas(l) }, ...ps.map(p => criar('img', { src: endereco(p), alt: '' })));
+    abrirLook.setAttribute('aria-label', `Vestir look ${i + 1}: ` + ps.map(descrever).join(', '));
     const tirar = criar('button', { type: 'button', className: 'tirar', textContent: '×', onclick: () => {
       const onde = looks.indexOf(l);
       looks = looks.filter(x => x !== l); guardarLooks(); desenharLooks();
@@ -664,15 +873,21 @@ $('#fecharLook').onclick = fecharProvador;
 $('#look').oncancel = e => { if (e.cancelable) { e.preventDefault(); fecharProvador(); } };
 $('#look').onclick = e => { if (e.target === $('#look')) fecharProvador(); };
 $('#look').onclose = () => document.body.append($('#aviso'));
-$('#sortear').onclick = () => fitas().forEach((f, k) => {
-  const n = f.children.length;
-  if (n > 1) girar(f, (posicao(f) + 1 + Math.floor(Math.random() * (n - 1))) % n, 1000 + k * 350);
-});
+function sortear() {
+  const soltas = fitas().filter(f => !f.hasAttribute('data-travada') && f.children.length > 1);
+  if (!soltas.length) return avisar('Destrave uma peça para sortear.');
+  soltas.forEach((f, k) => {
+    const n = f.children.length;
+    girar(f, (posicao(f) + 1 + Math.floor(Math.random() * (n - 1))) % n, 1000 + k * 350);
+  });
+}
+$('#sortear').onclick = sortear;
+$('#look').onkeydown = e => { if (e.code === 'Space' && !e.target.closest('button') && !$('#sortear').disabled) { e.preventDefault(); sortear(); } };
 $('#salvarLook').onclick = async () => {
   const novo = lookAtual();
   if (looks.some(l => l.join() === novo.join())) return avisar('Este look já está salvo.');
   const partidas = fitas().map(f => f.children[posicao(f)].firstElementChild).map(img => [img.src, caixa(img)]);
-  looks.unshift(novo); guardarLooks(); desenharLooks();
+  looks.unshift(novo); guardarLooks(); trocarAba('salvos');
   const mini = [...$('.salvo').querySelectorAll('img')];
   if (calmo.matches) return;
   await Promise.all(mini.map(m => m.decode().catch(() => {})));
@@ -680,26 +895,144 @@ $('#salvarLook').onclick = async () => {
   await Promise.all(mini.map((m, i) => voar(partidas[i][0], partidas[i][1], caixa(m), { duracao: 560 + i * 70 }).then(() => m.style.visibility = '')));
 };
 
+// ---------- Look em 3D: cada foto vira uma peça cheia, com frente e costas ----------
+const VERT = `#version 300 es
+in vec3 p; in vec3 n; in vec2 uv; uniform float giro, lado, aspecto; uniform vec3 lugar; uniform vec2 enquadre; out vec2 vUv; out vec3 vN;
+void main() {
+  vec3 q = vec3(p.xy, p.z * lado) + lugar, m = vec3(n.xy, n.z * lado);
+  float c = cos(giro), s = sin(giro);
+  q = vec3(q.x * c + q.z * s, q.y - enquadre.y, q.z * c - q.x * s);
+  vN = vec3(m.x * c + m.z * s, m.y, m.z * c - m.x * s);
+  float d = 7. - q.z;
+  gl_Position = vec4(q.x * enquadre.x / aspecto, q.y * enquadre.x, (d - 6.) * .5 * d, d);
+  vUv = uv;
+}`;
+const FRAG = `#version 300 es
+precision highp float; in vec2 vUv; in vec3 vN; uniform sampler2D foto; out vec4 cor;
+void main() {
+  vec4 t = texture(foto, vUv);
+  float a = clamp((t.a - .5) / max(fwidth(t.a), .001) + .5, 0., 1.);
+  if (a < .05) discard;
+  vec3 n = normalize(vN);
+  float luz = .62 + .42 * max(0., dot(n, normalize(vec3(-.35, .65, .8)))) + .1 * n.y;
+  cor = vec4(t.rgb / max(t.a, .01) * luz, a);
+}`;
+async function malha(p, largura, altura, fundura) {
+  const img = await createImageBitmap(p.semFundo ? p.recorte : p.foto);
+  const e = Math.min(largura / img.width, altura / img.height), W = img.width * e, H = img.height * e;
+  const k = 200 / Math.max(img.width, img.height), gw = Math.max(8, Math.round(img.width * k)), gh = Math.max(8, Math.round(img.height * k));
+  const tela = criar('canvas', { width: gw, height: gh }), c = tela.getContext('2d');
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(img, 0, 0, gw, gh);
+  const z = relevo(c.getImageData(0, 0, gw, gh).data, gw, gh).map(v => v * (p.semFundo ? fundura : .03));
+  const em = (x, y) => z[Math.min(gh - 1, Math.max(0, y)) * gw + Math.min(gw - 1, Math.max(0, x))];
+  const dados = [], indices = [], dx = W / gw, dy = H / gh;
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const u = (x + .5) / gw, v = (y + .5) / gh, nx = (em(x - 1, y) - em(x + 1, y)) / (2 * dx), ny = (em(x, y + 1) - em(x, y - 1)) / (2 * dy), t = Math.hypot(nx, ny, 1);
+    dados.push((u - .5) * W, (.5 - v) * H, em(x, y), nx / t, ny / t, 1 / t, u, v);
+    if (x && y) { const i = y * gw + x; indices.push(i, i - 1, i - gw, i - 1, i - gw - 1, i - gw); }
+  }
+  return { img, W, H, dados: new Float32Array(dados), indices: new Uint16Array(indices) };
+}
+let parar3d = () => {};
+async function abrir3d() {
+  const tela = $('#tresD canvas'), gl = tela.getContext('webgl2', { antialias: true });
+  if (!gl) return avisar('Este navegador não mostra 3D. Ligue a aceleração de vídeo nas configurações dele.');
+  const medidas = [[1.75, 1.45, .24], [1.1, 1.85, .17], [.85, .5, .16]];
+  const pecasDoLook = vivas(lookAtual()).map(p => [p, PARTES.findIndex(x => x.tipos.includes(p.tipo))]);
+  const partes = await Promise.all(pecasDoLook.map(([p, i]) => malha(p, ...medidas[i])));
+  // Empilha de cima para baixo; a parte de cima cobre um pouco o cós.
+  let y = 0;
+  partes.forEach((m, i) => { if (i) y += pecasDoLook[i][1] === 1 && pecasDoLook[i - 1][1] === 0 ? .16 : -.04; m.y = y - m.H / 2; y -= m.H; });
+
+  const prog = gl.createProgram();
+  for (const [tipo, fonte] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+    const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s); gl.attachShader(prog, s);
+  }
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const uni = n => gl.getUniformLocation(prog, n), lixo = [() => gl.deleteProgram(prog)];
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  for (const m of partes) {
+    m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao);
+    const vbo = gl.createBuffer(), ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, m.dados, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.indices, gl.STATIC_DRAW);
+    [['p', 3, 0], ['n', 3, 12], ['uv', 2, 24]].forEach(([nome, n, desde]) => { const a = gl.getAttribLocation(prog, nome); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, n, gl.FLOAT, false, 32, desde); });
+    m.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, m.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, m.img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    m.img.close();
+    lixo.push(() => { gl.deleteVertexArray(m.vao); gl.deleteBuffer(vbo); gl.deleteBuffer(ibo); gl.deleteTexture(m.tex); });
+  }
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); // borda da foto sem serrilhado
+
+  $('#tresD').showModal();
+  moverJanela($('#tresD'), true);
+  let vivo = true, giro = calmo.matches ? .5 : -2.6, veloz = calmo.matches ? 0 : 5, x0 = null, antes = performance.now();
+  const quadro = agora => {
+    if (!vivo) return;
+    const dt = Math.min(.05, (agora - antes) / 1000); antes = agora;
+    // Solto, perde velocidade até o passeio lento.
+    if (x0 === null) { giro += veloz * dt; veloz += ((calmo.matches ? 0 : .55) - veloz) * Math.min(1, dt * 1.8); }
+    const w = Math.round(tela.clientWidth * devicePixelRatio), h = Math.round(tela.clientHeight * devicePixelRatio);
+    if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(uni('giro'), giro); gl.uniform1f(uni('aspecto'), w / h);
+    // Pés sempre em cima da sombra do chão.
+    const zoom = Math.min(12.2 / Math.max(1.4, -y), 7.2 * w / h), pes = -1 + 90 / tela.clientHeight;
+    gl.uniform2f(uni('enquadre'), zoom, y - pes * 7 / zoom);
+    for (const m of partes) {
+      gl.bindVertexArray(m.vao); gl.bindTexture(gl.TEXTURE_2D, m.tex); gl.uniform3f(uni('lugar'), 0, m.y, 0);
+      for (const lado of [1, -1]) { gl.uniform1f(uni('lado'), lado); gl.drawElements(gl.TRIANGLES, m.indices.length, gl.UNSIGNED_SHORT, 0); }
+    }
+    requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame(quadro);
+  tela.onpointerdown = e => { tela.setPointerCapture(e.pointerId); x0 = e.clientX; veloz = 0; };
+  tela.onpointermove = e => { if (x0 === null) return; const d = (e.clientX - x0) * .011; x0 = e.clientX; giro += d; veloz = veloz * .6 + d * 60 * .4; };
+  tela.onpointerup = tela.onpointercancel = () => x0 = null;
+  parar3d = () => { vivo = false; lixo.forEach(f => f()); parar3d = () => {}; };
+}
+async function fechar3d() {
+  const limpar = await moverJanela($('#tresD'), false);
+  $('#tresD').close();
+  if (limpar) limpar();
+}
+$('#ver3d').onclick = abrir3d;
+$('#fechar3d').onclick = fechar3d;
+$('#tresD').oncancel = e => { if (e.cancelable) { e.preventDefault(); fechar3d(); } };
+$('#tresD').onclick = e => { if (e.target === $('#tresD')) fechar3d(); };
+$('#tresD').onclose = () => parar3d();
+
 // ---------- Entrada de fotos ----------
 const paraBlob = (tela, tipo, q) => new Promise((ok, erro) => tela.toBlob(b => b ? ok(b) : erro(new Error('imagem')), tipo, q));
-async function prepararFoto(arquivo) {
+async function paraTela(arquivo) {
   const img = await createImageBitmap(arquivo, { imageOrientation: 'from-image' });
   const escala = Math.min(1, 900 / Math.max(img.width, img.height));
-  const w = Math.max(1, Math.round(img.width * escala)), h = Math.max(1, Math.round(img.height * escala));
-  const tela = criar('canvas', { width: w, height: h }), c = tela.getContext('2d', { willReadFrequently: true });
-  c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
-  c.drawImage(img, 0, 0, w, h);
+  const tela = criar('canvas', { width: Math.max(1, Math.round(img.width * escala)), height: Math.max(1, Math.round(img.height * escala)) });
+  const c = tela.getContext('2d', { willReadFrequently: true });
+  c.drawImage(img, 0, 0, tela.width, tela.height);
   img.close();
+  return tela;
+}
+function recorteDe(px, area) {
+  const t = criar('canvas', { width: area.w, height: area.h });
+  t.getContext('2d').putImageData(px, -area.x, -area.y);
+  return paraBlob(t, 'image/webp', 0.85);
+}
+async function prepararFoto(arquivo) {
+  const tela = await paraTela(arquivo), w = tela.width, h = tela.height, c = tela.getContext('2d');
+  const px = c.getImageData(0, 0, w, h), pronta = jaRecortada(px.data);
+  // JPEG não tem transparência: põe branco atrás do que veio sem fundo.
+  c.globalCompositeOperation = 'destination-over'; c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
   const foto = await paraBlob(tela, 'image/jpeg', 0.85);
-  const px = c.getImageData(0, 0, w, h), caixa = recortar(px.data, w, h);
-  const cor = corDominante(px.data, w, h, !!caixa);
-  let recorte = null;
-  if (caixa) {
-    const t2 = criar('canvas', { width: caixa.w, height: caixa.h });
-    t2.getContext('2d').putImageData(px, -caixa.x, -caixa.y);
-    recorte = await paraBlob(t2, 'image/webp', 0.85);
-  }
-  return { foto, recorte, cor };
+  let forca = 50, area = pronta ? caixaDaPeca(px.data, w, h) : recortar(px.data, w, h);
+  // Roupa quase da cor do fundo some na força normal: tenta uma mais leve.
+  if (!area && !pronta) area = recortar(px.data, w, h, forca = 22);
+  return { foto, forca: area ? forca : 50, recorte: area && await recorteDe(px, area), cor: corDominante(px.data, w, h, !!area) };
 }
 async function receber(arquivos) {
   if (!arquivos.length) return;
@@ -710,7 +1043,7 @@ async function receber(arquivos) {
     avisar(`Preparando foto ${i + 1} de ${arquivos.length}…`);
     let pronta;
     try { pronta = await prepararFoto(arquivo); } catch { falhas++; continue; }
-    const p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2), tipo: null, nome: '', nota: '', ...pronta, semFundo: !!pronta.recorte, criada: Date.now() };
+    const p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2), tipo: null, nome: '', nota: '', suja: false, ...pronta, semFundo: !!pronta.recorte, criada: Date.now() };
     try { await gravar(p); } catch { break; }
     pecas.push(p); novas++;
   }
@@ -735,7 +1068,7 @@ $('#exportar').onclick = async () => {
   if (!pecas.length) return avisar('Ainda não há peças para salvar.');
   const partes = [];
   for (const p of pecas) partes.push(partes.length ? ',' : '', JSON.stringify({ ...p, foto: await paraTexto(p.foto), recorte: p.recorte && await paraTexto(p.recorte) }));
-  const a = criar('a', { href: URL.createObjectURL(new Blob(['{"app":"closet-virtual","pecas":[', ...partes, '],"looks":' + JSON.stringify(looks) + '}'], { type: 'application/json' })), download: 'closet-backup.json' });
+  const a = criar('a', { href: URL.createObjectURL(new Blob(['{"app":"closet-virtual","pecas":[', ...partes, '],"looks":' + JSON.stringify(looks) + ',"usos":' + JSON.stringify(usos) + '}'], { type: 'application/json' })), download: 'closet-backup.json' });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   avisar('Backup salvo na pasta de downloads.');
@@ -757,6 +1090,7 @@ $('#arquivo').onchange = async e => {
     }
     const novos = backup.looks.filter(l => !looks.some(m => m.join() === l.join()));
     if (novos.length) { looks.push(...novos); guardarLooks(); }
+    usos = { ...backup.usos, ...usos }; guardarUsos();
     avisar(n ? `Backup aberto: ${n} ${n === 1 ? 'peça trazida' : 'peças trazidas'}.` : novos.length ? 'Backup aberto: looks trazidos.' : 'Este aparelho já tem tudo o que está no backup.');
   } catch (erro) { avisar(erro.name === 'Error' ? erro.message : semEspaco(erro)); }
   desenhar();

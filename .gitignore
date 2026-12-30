@@ -1,0 +1,4 @@
+# Backups têm as fotos das roupas: nunca subir
+closet-backup*.json
+privado/
+*.log
